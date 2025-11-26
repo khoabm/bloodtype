@@ -19,27 +19,31 @@ $(function () {
   const PATIENT_DATA = [
     {
       id: "p1",
-      name: "Patient 1 (Maria)",
+      name: "chị Quỳnh",
       correctType: "A",
       pattern: { "well-a": true, "well-b": false }, // A+ pattern: reacts with Anti-A only
+      avatar: "images/NQ.png"
     },
     {
       id: "p2",
-      name: "Patient 2 (Juan)",
+      name: "anh Khoa",
       correctType: "O",
       pattern: { "well-a": false, "well-b": false }, // O- pattern: no reaction
+      avatar: "images/MK.png"
     },
     {
       id: "p3",
-      name: "Patient 3 (Chloe)",
+      name: "cô Chi",
       correctType: "AB",
       pattern: { "well-a": true, "well-b": true }, // AB+ pattern: reacts with both
+      avatar: "images/Chi.png"
     },
     {
       id: "p4",
-      name: "Patient 4 (David)",
+      name: "chú Vủ",
       correctType: "B",
       pattern: { "well-a": false, "well-b": true }, // B- pattern: reacts with Anti-B only
+      avatar: "images/Vu.png"
     },
   ];
 
@@ -83,8 +87,16 @@ $(function () {
           }) ${patient.correctType}`
         : patient.name;
 
+      // Create avatar element if avatar exists
+      const avatarHtml = patient.avatar
+        ? `<img src="${patient.avatar}" alt="${patient.name}" class="patient-avatar">`
+        : "";
+
       const $button = $(
-        `<button class="${buttonClass}" data-id="${patient.id}">${buttonText}</button>`
+        `<button class="${buttonClass}" data-id="${patient.id}">
+         ${avatarHtml}
+         <span class="patient-name">${buttonText}</span>
+       </button>`
       );
 
       // Only attach click handler if patient hasn't been tested
@@ -105,7 +117,7 @@ $(function () {
     const testedCount = Object.keys(completedPatients).length;
     const totalCount = PATIENT_DATA.length;
     $("#progress-message").text(
-      `Progress: ${testedCount} / ${totalCount} samples analyzed.`
+      `Số lượng: ${testedCount} / ${totalCount} mẫu đã thức hiện.`
     );
 
     // Show completion message when all patients are tested
@@ -133,7 +145,13 @@ $(function () {
 
     // 3. Update UI with patient information
     $("#current-patient-name").text(patient.name);
-
+    $(".patient-name").html(patient.name);
+    // Set patient avatar
+    if (patient.avatar) {
+      $('#current-patient-avatar').attr('src', patient.avatar).attr('alt', patient.name).show();
+    } else {
+      $('#current-patient-avatar').hide();
+    }
     // 4. Show simulation container and hide other screens
     $("#patient-selection-board").hide();
     $("#question-board").hide();
@@ -255,6 +273,7 @@ $(function () {
     helper: "clone",
     opacity: 0.8,
     zIndex: 100,
+    cancel: ".label", // This prevents dragging when starting on the label
     start: function () {
       $(this).css("cursor", "grabbing");
     },

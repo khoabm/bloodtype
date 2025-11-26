@@ -20,24 +20,27 @@
   <body>
     <!-- Header Section -->
     <header>
-      <h1>Simulated Blood Type Test: Multiple Patients 🔬</h1>
-      <p>Select a patient to begin testing their blood sample.</p>
+      <h1>Mô phỏng: Đi tìm nhóm máu 🔬</h1>
+      <p>Hãy xác định nhóm máu của những nhân vật sau.</p>
     </header>
 
     <!-- Patient Selection Board -->
     <div id="patient-selection-board">
-      <h2>Choose a Patient to Test</h2>
+      <h2>Lựa chọn nhân vật</h2>
       <div id="patient-list"></div>
       <p id="progress-message"></p>
     </div>
 
     <!-- Main Simulation Container (Hidden Initially) -->
     <div id="simulation-container" style="display: none">
-      <h3>Testing Sample: <span id="current-patient-name"></span></h3>
+      <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px; flex-direction: column; flex-basis: 25%;">
+        <h3><span id="current-patient-name"></span></h3>
+        <img id="current-patient-avatar" src="" alt="" class="current-patient-avatar" style="display: none;">
+      </div>
 
       <!-- Blood Tube Section -->
       <div id="blood-tube-container">
-        <h2>Blood Sample</h2>
+        <h2>Mẫu máu</h2>
         <div id="blood-tube" class="draggable-tube">
           <div class="tube">
             <div class="tube-neck"></div>
@@ -46,9 +49,9 @@
             </div>
             <div class="tube-bottom"></div>
           </div>
-          <span class="label">Patient Blood</span>
+          <span class="label"><span class="patient-name"></span></span>
         </div>
-        <p>Drag the blood tube to pour into each well</p>
+        <p>Kéo mẫu máu vào vị trí </p>
         <p class="mobile-hint" style="display: none; font-style: italic; color: #666; font-size: 0.9em;">
           💡 Tip: Touch and drag to interact
         </p>
@@ -57,7 +60,7 @@
       <!-- <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 20px; width: 100%;"> -->
         <!-- Reagents (Serums) Section -->
         <div id="reagent-droppers">
-          <h2>Serums</h2>
+          <h2>Kháng thể</h2>
           <div class="reagent" id="anti-a" data-serum="anti-a">
             <div class="reagent-content">
               <span class="label">Anti-A</span>
@@ -73,8 +76,8 @@
         </div>
 
         <!-- Test Card with Wells -->
-        <div id="test-card">
-          <h2>Patient Blood Sample</h2>
+        <div id="test-card" style="flex-direction: column;">
+          <h2 class="patient-name"></h2>
           <div style="display: flex; flex-direction: row; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
             <!-- Anti-A Well Group -->
             <div class="well-group">
@@ -99,9 +102,9 @@
 
           <!-- Action Buttons -->
           <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
-            <button id="reset-button">Clear Drops & Restart Test</button>
+            <button id="reset-button">Thử lại</button>
             <button id="finish-test-button" style="display: none">
-              Complete Test & Quiz
+              Kết luận nhóm máu của <span class="patient-name"></span>
             </button>
           </div>
         </div>
