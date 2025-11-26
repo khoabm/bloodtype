@@ -1,4 +1,18 @@
 $(function () {
+  // Add this at the beginning of your script.js, after the constants
+  const isMobileDevice =
+    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+      navigator.userAgent
+    );
+
+  // Add this function to detect touch devices
+  function isTouchDevice() {
+    return (
+      "ontouchstart" in window ||
+      navigator.maxTouchPoints > 0 ||
+      navigator.msMaxTouchPoints > 0
+    );
+  }
   // ===== CONFIGURATION CONSTANTS =====
 
   // Patient data with blood types and expected reaction patterns
@@ -109,7 +123,10 @@ $(function () {
   function startPatientTest(patient) {
     // 1. Reset test area to clean state
     resetTestArea();
-
+    // Show mobile hints if on touch device
+    if (isTouchDevice()) {
+      $(".mobile-hint").show();
+    }
     // 2. Set current patient state
     currentPatientId = patient.id;
     currentPatientData = patient;
@@ -203,11 +220,32 @@ $(function () {
     zIndex: 100,
     start: function (event, ui) {
       $(this).css("opacity", "0.6"); // Fade original element during drag
+      if (isTouchDevice()) {
+        $(this).css("transform", "scale(1.1)");
+      }
     },
     stop: function (event, ui) {
       $(this).css("opacity", "1"); // Restore opacity when drag ends
+      if (isTouchDevice()) {
+        $(this).css("transform", "scale(1)");
+      }
     },
   });
+
+  // $(document).on('touchstart', function(e) {
+  //   if (e.touches.length > 1) {
+  //     e.preventDefault();
+  //   }
+  // });
+
+  // let lastTouchEnd = 0;
+  // $(document).on('touchend', function(e) {
+  //   const now = (new Date()).getTime();
+  //   if (now - lastTouchEnd <= 300) {
+  //     e.preventDefault();
+  //   }
+  //   lastTouchEnd = now;
+  // }, false);
 
   /**
    * Initialize blood tube draggable element
@@ -239,10 +277,10 @@ $(function () {
         /* Ignore error */
       }
 
-      // Initialize as blood droppable
+      // Initialize as blood droppable with mobile-friendly settings
       $well.droppable({
         accept: "#blood-tube",
-        tolerance: "touch",
+        tolerance: isTouchDevice() ? "pointer" : "touch", // Better for touch
         drop: function (event, ui) {
           handleBloodDrop(this, ui);
         },

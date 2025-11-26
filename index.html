@@ -2,17 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Multi-Patient Blood Type Test</title>
     <link rel="stylesheet" href="style.css" />
 
     <!-- jQuery and jQuery UI for drag & drop functionality -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css"
-    />
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
 
     <!-- Add Touch Punch for mobile touch support -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js"></script>
@@ -50,66 +49,66 @@
           <span class="label">Patient Blood</span>
         </div>
         <p>Drag the blood tube to pour into each well</p>
+        <p class="mobile-hint" style="display: none; font-style: italic; color: #666; font-size: 0.9em;">
+          💡 Tip: Touch and drag to interact
+        </p>
       </div>
 
-      <!-- Reagents (Serums) Section -->
-      <div id="reagent-droppers">
-        <h2>Serums</h2>
-        <div class="reagent" id="anti-a" data-serum="anti-a">
-          <div class="reagent-content">
-            <span class="label">Anti-A</span>
-            <img
-              src="images/Anti_A.png"
-              alt="Anti-A Serum"
-              class="serum-image"
-            />
-          </div>
-        </div>
-        <div class="reagent" id="anti-b" data-serum="anti-b">
-          <div class="reagent-content">
-            <span class="label">Anti-B</span>
-            <img
-              src="images/Anti_B.png"
-              alt="Anti-B Serum"
-              class="serum-image"
-            />
-          </div>
-        </div>
-      </div>
-
-      <!-- Test Card with Wells -->
-      <div id="test-card" style="display: flex; flex-direction: column">
-        <h2>Patient Blood Sample</h2>
-        <div style="display: flex; flex-direction: row; gap: 1.5rem">
-          <!-- Anti-A Well Group -->
-          <div class="well-group">
-            <p>Anti-A</p>
-            <div class="blood-well droppable" data-well="well-a">
-              <div class="well-fill"></div>
-              <div class="blood-drop"></div>
+      <!-- <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 20px; width: 100%;"> -->
+        <!-- Reagents (Serums) Section -->
+        <div id="reagent-droppers">
+          <h2>Serums</h2>
+          <div class="reagent" id="anti-a" data-serum="anti-a">
+            <div class="reagent-content">
+              <span class="label">Anti-A</span>
+              <img src="images/Anti_A.png" alt="Anti-A Serum" class="serum-image" />
             </div>
-            <div id="well-a-indicator" class="well-indicator"></div>
           </div>
-
-          <!-- Anti-B Well Group -->
-          <div class="well-group">
-            <p>Anti-B</p>
-            <div class="blood-well droppable" data-well="well-b">
-              <div class="well-fill"></div>
-              <div class="blood-drop"></div>
+          <div class="reagent" id="anti-b" data-serum="anti-b">
+            <div class="reagent-content">
+              <span class="label">Anti-B</span>
+              <img src="images/Anti_B.png" alt="Anti-B Serum" class="serum-image" />
             </div>
-            <div id="well-b-indicator" class="well-indicator"></div>
           </div>
         </div>
 
-        <!-- Action Buttons -->
-        <button id="reset-button">Clear Drops & Restart Test</button>
-        <button id="finish-test-button" style="display: none">
-          Complete Test & Quiz
-        </button>
-      </div>
-    </div>
+        <!-- Test Card with Wells -->
+        <div id="test-card">
+          <h2>Patient Blood Sample</h2>
+          <div style="display: flex; flex-direction: row; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+            <!-- Anti-A Well Group -->
+            <div class="well-group">
+              <p>Anti-A</p>
+              <div class="blood-well droppable" data-well="well-a">
+                <div class="well-fill"></div>
+                <div class="blood-drop"></div>
+              </div>
+              <div id="well-a-indicator" class="well-indicator"></div>
+            </div>
 
+            <!-- Anti-B Well Group -->
+            <div class="well-group">
+              <p>Anti-B</p>
+              <div class="blood-well droppable" data-well="well-b">
+                <div class="well-fill"></div>
+                <div class="blood-drop"></div>
+              </div>
+              <div id="well-b-indicator" class="well-indicator"></div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+            <button id="reset-button">Clear Drops & Restart Test</button>
+            <button id="finish-test-button" style="display: none">
+              Complete Test & Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    <!-- </div> -->
+
+    <!-- Rest of your HTML remains the same -->
     <!-- Question Board (Hidden Initially) -->
     <div id="question-board" style="display: none">
       <h2>What is the Blood Type of <span id="quiz-patient-name"></span>?</h2>
@@ -157,7 +156,6 @@
       </div>
     </div>
 
-    <!-- Main Application Script -->
     <script src="script.js"></script>
   </body>
 </html>

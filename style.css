@@ -515,3 +515,166 @@ header {
   border-left: 2px solid #eee;
   padding-left: 20px;
 }
+/* ===== RESPONSIVE STYLES ===== */
+
+/* Tablet Styles (768px and below) */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  
+  #simulation-container {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  #reagent-droppers,
+  #test-card {
+    flex-basis: 100%;
+    width: 85%;
+  }
+  
+  #test-card {
+    order: -1; /* Move test card to top on mobile */
+    gap: 0;
+  }
+  
+  .well-group {
+    width: 100px;
+    margin: 10px 0;
+  }
+  
+  #patient-list {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .patient-button {
+    width: 80%;
+    margin: 5px 0;
+  }
+  
+  #blood-tube-container {
+    order: -2; /* Move blood tube to very top */
+  }
+}
+
+/* Mobile Styles (480px and below) */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.5em;
+  }
+  
+  #simulation-container {
+    padding: 15px;
+    gap: 0;
+  }
+  
+  .blood-well {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .well-group {
+    width: 90px;
+  }
+  
+  .reagent {
+    padding: 8px;
+    margin: 8px 0;
+  }
+  
+  .serum-image {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .tube {
+    width: 35px;
+    height: 100px;
+  }
+  
+  .tube-body {
+    width: 35px;
+    height: 70px;
+  }
+  
+  #answer-sheet-dialog > div {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  #answer-sheet-dialog > div > div:last-child {
+    border-left: none;
+    border-top: 2px solid #eee;
+    padding-left: 0;
+    padding-top: 20px;
+  }
+  
+  #answer-choices {
+    grid-template-columns: 1fr;
+  }
+  .test-card {
+    gap: 0;
+  }
+}
+
+/* Large Mobile Styles (481px to 767px) */
+@media (min-width: 481px) and (max-width: 767px) {
+  #test-card {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  
+  .well-group {
+    width: 45%;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .reagent, 
+  #blood-tube {
+    min-height: 44px; /* Minimum touch target size */
+  }
+  
+  .blood-well {
+    min-width: 80px;
+    min-height: 80px;
+  }
+  
+  /* Improve touch feedback */
+  .patient-button:active,
+  .reagent:active {
+    transform: scale(0.95);
+    transition: transform 0.1s;
+  }
+}
+
+/* Orientation-specific adjustments */
+@media (max-width: 768px) and (orientation: landscape) {
+  #simulation-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  #blood-tube-container {
+    flex-basis: 100%;
+    order: -1;
+  }
+  
+  #reagent-droppers,
+  #test-card {
+    flex-basis: 48%;
+  }
+}
+
+/* High-resolution displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .blood-well,
+  .reagent,
+  .patient-button {
+    border-width: 1px;
+  }
+}
