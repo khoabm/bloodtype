@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Patient Blood Type Test</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- jQuery and jQuery UI for drag & drop functionality -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css"
+    />
+
+    <!-- Add Touch Punch for mobile touch support -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Header Section -->
+    <header>
+      <h1>Simulated Blood Type Test: Multiple Patients 🔬</h1>
+      <p>Select a patient to begin testing their blood sample.</p>
+    </header>
+
+    <!-- Patient Selection Board -->
+    <div id="patient-selection-board">
+      <h2>Choose a Patient to Test</h2>
+      <div id="patient-list"></div>
+      <p id="progress-message"></p>
+    </div>
+
+    <!-- Main Simulation Container (Hidden Initially) -->
+    <div id="simulation-container" style="display: none">
+      <h3>Testing Sample: <span id="current-patient-name"></span></h3>
+
+      <!-- Blood Tube Section -->
+      <div id="blood-tube-container">
+        <h2>Blood Sample</h2>
+        <div id="blood-tube" class="draggable-tube">
+          <div class="tube">
+            <div class="tube-neck"></div>
+            <div class="tube-body">
+              <div class="blood-fill" style="height: 80%"></div>
+            </div>
+            <div class="tube-bottom"></div>
+          </div>
+          <span class="label">Patient Blood</span>
+        </div>
+        <p>Drag the blood tube to pour into each well</p>
+      </div>
+
+      <!-- Reagents (Serums) Section -->
+      <div id="reagent-droppers">
+        <h2>Serums</h2>
+        <div class="reagent" id="anti-a" data-serum="anti-a">
+          <div class="reagent-content">
+            <span class="label">Anti-A</span>
+            <img
+              src="images/Anti_A.png"
+              alt="Anti-A Serum"
+              class="serum-image"
+            />
+          </div>
+        </div>
+        <div class="reagent" id="anti-b" data-serum="anti-b">
+          <div class="reagent-content">
+            <span class="label">Anti-B</span>
+            <img
+              src="images/Anti_B.png"
+              alt="Anti-B Serum"
+              class="serum-image"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Card with Wells -->
+      <div id="test-card" style="display: flex; flex-direction: column">
+        <h2>Patient Blood Sample</h2>
+        <div style="display: flex; flex-direction: row; gap: 1.5rem">
+          <!-- Anti-A Well Group -->
+          <div class="well-group">
+            <p>Anti-A</p>
+            <div class="blood-well droppable" data-well="well-a">
+              <div class="well-fill"></div>
+              <div class="blood-drop"></div>
+            </div>
+            <div id="well-a-indicator" class="well-indicator"></div>
+          </div>
+
+          <!-- Anti-B Well Group -->
+          <div class="well-group">
+            <p>Anti-B</p>
+            <div class="blood-well droppable" data-well="well-b">
+              <div class="well-fill"></div>
+              <div class="blood-drop"></div>
+            </div>
+            <div id="well-b-indicator" class="well-indicator"></div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <button id="reset-button">Clear Drops & Restart Test</button>
+        <button id="finish-test-button" style="display: none">
+          Complete Test & Quiz
+        </button>
+      </div>
+    </div>
+
+    <!-- Question Board (Hidden Initially) -->
+    <div id="question-board" style="display: none">
+      <h2>What is the Blood Type of <span id="quiz-patient-name"></span>?</h2>
+      <p>Based on the agglutination pattern you observed:</p>
+      <div id="answer-choices"></div>
+      <button id="submit-answer-button">Submit Answer</button>
+      <p id="feedback-message"></p>
+      <button id="next-patient-button" style="display: none">
+        Continue to Selection
+      </button>
+    </div>
+
+    <!-- Answer Sheet Dialog with Quiz (Hidden Initially) -->
+    <div id="answer-sheet-dialog" style="display: none">
+      <div>
+        <!-- Results Section -->
+        <div>
+          <h2>Test Results for <span id="dialog-patient-name"></span></h2>
+          <p>Review the agglutination results:</p>
+          <div id="reaction-results">
+            <div class="result-item">
+              <span class="result-label">Anti-A Serum:</span>
+              <span id="result-anti-a" class="result-value"></span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Anti-B Serum:</span>
+              <span id="result-anti-b" class="result-value"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div>
+          <h2>Blood Type Quiz</h2>
+          <p>Based on the results, what is the blood type?</p>
+          <div id="answer-choices">
+            <!-- Quiz choices will be generated here dynamically -->
+          </div>
+          <button id="submit-answer-button">Submit Answer</button>
+          <p id="feedback-message"></p>
+          <button id="next-patient-button" style="display: none">
+            Continue to Selection
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+  </body>
+</html>

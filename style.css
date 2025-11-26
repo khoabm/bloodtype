@@ -1,0 +1,517 @@
+/* ===== BASE STYLES ===== */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f0f0;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ===== SIMULATION CONTAINER ===== */
+#simulation-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 40px;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== REAGENTS (DROPPERS) SECTION ===== */
+#reagent-droppers {
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  flex-basis: 30%;
+}
+
+.reagent {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  margin: 10px 0;
+  border: 2px solid #555;
+  border-radius: 5px;
+  background-color: #eee;
+  cursor: grab;
+  transition: transform 0.1s;
+}
+
+.reagent:active {
+  cursor: grabbing;
+}
+
+.reagent-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.serum-image {
+  width: 50px;
+  height: 50px;
+  margin-left: auto;
+  border-radius: 5px;
+  object-fit: contain;
+}
+
+.label {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+/* ===== TEST CARD (WELLS) SECTION ===== */
+#test-card {
+  background-color: #d1c4e9; /* Light purple for the test card */
+  padding: 30px;
+  border-radius: 10px;
+  flex-basis: 60%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  gap: 20px;
+}
+
+.well-group {
+  text-align: center;
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.blood-well {
+  width: 100px;
+  height: 100px;
+  background-color: #fff;
+  border: 4px solid #795548; /* Brown border */
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== BLOOD VISUAL EFFECTS ===== */
+.well-fill {
+  width: 100%;
+  height: 0%;
+  background-color: #c43232;
+  position: absolute;
+  bottom: 0;
+  transition: height 2s ease-in-out, background-color 0.5s ease;
+  border-radius: 50%;
+  z-index: 0; /* Behind the blood-drop */
+}
+
+.blood-drop {
+  width: 80%;
+  height: 80%;
+  background-color: transparent;
+  border-radius: 50%;
+  transition: background-color 1.5s ease-out, transform 0.3s;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Show blood color through well-fill, not blood-drop */
+.blood-well.has-blood .well-fill {
+  height: 100%;
+}
+
+/* Mixed reaction colors */
+.well-fill.mixed-anti-a,
+.blood-drop.mixed-anti-a {
+  background-color: #6a0dad !important;
+  transition: background-color 0.3s ease;
+}
+
+.well-fill.mixed-anti-b,
+.blood-drop.mixed-anti-b {
+  background-color: #964b00 !important;
+  transition: background-color 0.3s ease;
+}
+
+/* ===== AGGLUTINATION EFFECTS ===== */
+.agglutination-effect {
+  background: radial-gradient(
+        #8b0000 30%,
+        transparent 30%,
+        #a52a2a 60%,
+        transparent 60%
+      )
+      0 0,
+    radial-gradient(#8b0000 30%, transparent 30%, #a52a2a 60%, transparent 60%)
+      50px 50px;
+  background-size: 100px 100px;
+  animation: pulse-clump 1s infinite alternate;
+}
+
+@keyframes pulse-clump {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* ===== MIXING ANIMATION ===== */
+@keyframes mixing {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scale(1.05);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.mixing-animation {
+  animation: mixing 1.5s ease-in-out;
+}
+
+/* ===== RESULT VISUALS ===== */
+.well-indicator {
+  margin-top: 5px;
+  font-size: 2em;
+  min-height: 30px;
+  font-weight: bold;
+}
+
+.result-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* ===== BLOOD TUBE STYLES ===== */
+#blood-tube-container {
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+}
+
+.draggable-tube {
+  display: inline-block;
+  cursor: grab;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.draggable-tube:active {
+  cursor: grabbing;
+}
+
+.tube {
+  position: relative;
+  width: 40px;
+  height: 120px;
+  margin: 0 auto 10px;
+}
+
+.tube-neck {
+  width: 20px;
+  height: 20px;
+  background: #b0b0b0;
+  margin: 0 auto;
+  border-radius: 10px 10px 0 0;
+  position: relative;
+  z-index: 2;
+}
+
+.tube-body {
+  width: 40px;
+  height: 80px;
+  background: #e0e0e0;
+  border-radius: 0 0 20px 20px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #b0b0b0;
+}
+
+.blood-fill {
+  background: #c43232;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  transition: height 0.5s ease;
+}
+
+.tube-bottom {
+  width: 42px;
+  height: 10px;
+  background: #b0b0b0;
+  border-radius: 0 0 20px 20px;
+  margin: 0 auto;
+}
+
+/* ===== DRAG & DROP FEEDBACK ===== */
+.ui-draggable-dragging {
+  opacity: 0.7;
+  z-index: 1000;
+}
+
+.ui-droppable-hover {
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.6); /* Green glow on hover */
+}
+
+/* Tube dragging feedback */
+.ui-draggable-dragging .tube {
+  transform: scale(1.1);
+}
+
+/* ===== REAGENT DRAG HELPER ===== */
+.reagent-helper {
+  width: 60px;
+  height: 60px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.reagent-helper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Ensure clean dragged element styling */
+.ui-draggable-dragging {
+  opacity: 1 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ===== BUTTON STYLES ===== */
+#reset-button {
+  padding: 10px 20px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  margin-top: 20px;
+  transition: background-color 0.2s;
+}
+
+#reset-button:hover {
+  background-color: #c82333;
+}
+
+/* ===== PATIENT SELECTION & QUIZ STYLES ===== */
+#patient-selection-board,
+#question-board {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
+  max-width: 800px;
+  text-align: center;
+}
+
+#patient-list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.patient-button {
+  padding: 15px 25px;
+  font-size: 1.1em;
+  font-weight: bold;
+  border: 2px solid #007bff;
+  border-radius: 8px;
+  background-color: #eaf3ff;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.patient-button:hover:not(.tested) {
+  background-color: #cce0ff;
+  transform: translateY(-2px);
+}
+
+.patient-button.tested {
+  background-color: #d4edda;
+  border-color: #28a745;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Quiz answer choices */
+#answer-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+#answer-choices > div {
+  display: flex;
+  align-items: center;
+}
+
+#answer-choices label {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+  margin: 0;
+}
+
+#answer-choices label:hover {
+  background-color: #f0f0f0;
+}
+
+#answer-choices input[type="radio"] {
+  margin-right: 8px;
+}
+
+/* Quiz action buttons */
+#finish-test-button,
+#submit-answer-button,
+#next-patient-button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#finish-test-button {
+  background-color: #28a745;
+  color: white;
+}
+#finish-test-button:hover {
+  background-color: #1e7e34;
+}
+
+#submit-answer-button {
+  background-color: #007bff;
+  color: white;
+}
+#submit-answer-button:hover {
+  background-color: #0056b3;
+}
+
+#next-patient-button {
+  background-color: #ffc107;
+  color: #333;
+}
+#next-patient-button:hover {
+  background-color: #e0a800;
+}
+
+/* ===== ANSWER SHEET DIALOG ===== */
+#answer-sheet-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* Results display in dialog */
+#reaction-results {
+  margin: 20px 0;
+  text-align: left;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.result-label {
+  font-weight: bold;
+  flex: 1;
+}
+
+.result-value {
+  flex: 1;
+  text-align: right;
+  font-weight: bold;
+}
+
+.result-positive {
+  color: #28a745;
+}
+
+.result-negative {
+  color: #dc3545;
+}
+
+/* Dialog layout */
+#answer-sheet-dialog > div {
+  display: flex;
+  gap: 30px;
+}
+
+#answer-sheet-dialog > div > div {
+  flex: 1;
+}
+
+#answer-sheet-dialog > div > div:last-child {
+  border-left: 2px solid #eee;
+  padding-left: 20px;
+}
