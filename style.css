@@ -147,15 +147,8 @@ header {
 
 /* ===== AGGLUTINATION EFFECTS ===== */
 .agglutination-effect {
-  background: radial-gradient(
-        #8b0000 30%,
-        transparent 30%,
-        #a52a2a 60%,
-        transparent 60%
-      )
-      0 0,
-    radial-gradient(#8b0000 30%, transparent 30%, #a52a2a 60%, transparent 60%)
-      50px 50px;
+  background: radial-gradient(#8b0000 30%, transparent 30%, #a52a2a 60%, transparent 60%) 0 0,
+    radial-gradient(#8b0000 30%, transparent 30%, #a52a2a 60%, transparent 60%) 50px 50px;
   background-size: 100px 100px;
   animation: pulse-clump 1s infinite alternate;
 }
@@ -339,7 +332,7 @@ header {
   border-radius: 10px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   margin: 20px auto;
-  max-width: 800px;
+  /* max-width: 800px; */
   text-align: center;
 }
 
@@ -400,7 +393,7 @@ header {
   background-color: #f0f0f0;
 }
 
-#answer-choices input[type="radio"] {
+#answer-choices input[type='radio'] {
   margin-right: 8px;
 }
 
@@ -522,39 +515,39 @@ header {
   body {
     padding: 10px;
   }
-  
+
   #simulation-container {
     flex-direction: column;
     gap: 20px;
     padding: 20px;
   }
-  
+
   #reagent-droppers,
   #test-card {
     flex-basis: 100%;
     width: 85%;
   }
-  
+
   #test-card {
     order: -1; /* Move test card to top on mobile */
     gap: 0;
   }
-  
+
   .well-group {
     width: 100px;
     margin: 10px 0;
   }
-  
+
   #patient-list {
     flex-direction: column;
     align-items: center;
   }
-  
+
   .patient-button {
     width: 80%;
     margin: 5px 0;
   }
-  
+
   #blood-tube-container {
     order: -2; /* Move blood tube to very top */
   }
@@ -565,53 +558,53 @@ header {
   header h1 {
     font-size: 1.5em;
   }
-  
+
   #simulation-container {
     padding: 15px;
     gap: 0;
   }
-  
+
   .blood-well {
     width: 80px;
     height: 80px;
   }
-  
+
   .well-group {
     width: 90px;
   }
-  
+
   .reagent {
     padding: 8px;
     margin: 8px 0;
   }
-  
+
   .serum-image {
     width: 40px;
     height: 40px;
   }
-  
+
   .tube {
     width: 35px;
     height: 100px;
   }
-  
+
   .tube-body {
     width: 35px;
     height: 70px;
   }
-  
+
   #answer-sheet-dialog > div {
     flex-direction: column;
     gap: 20px;
   }
-  
+
   #answer-sheet-dialog > div > div:last-child {
     border-left: none;
     border-top: 2px solid #eee;
     padding-left: 0;
     padding-top: 20px;
   }
-  
+
   #answer-choices {
     grid-template-columns: 1fr;
   }
@@ -626,7 +619,7 @@ header {
     flex-direction: row;
     justify-content: space-around;
   }
-  
+
   .well-group {
     width: 45%;
   }
@@ -634,16 +627,16 @@ header {
 
 /* Touch Device Optimizations */
 @media (hover: none) and (pointer: coarse) {
-  .reagent, 
+  .reagent,
   #blood-tube {
     min-height: 44px; /* Minimum touch target size */
   }
-  
+
   .blood-well {
     min-width: 80px;
     min-height: 80px;
   }
-  
+
   /* Improve touch feedback */
   .patient-button:active,
   .reagent:active {
@@ -658,12 +651,12 @@ header {
     flex-direction: row;
     flex-wrap: wrap;
   }
-  
+
   #blood-tube-container {
     flex-basis: 100%;
     order: -1;
   }
-  
+
   #reagent-droppers,
   #test-card {
     flex-basis: 48%;
@@ -723,4 +716,32 @@ header {
   display: block;
   text-align: center;
   margin-top: 10px;
+}
+/* ===== DROP HIGHLIGHT EFFECTS ===== */
+.ui-droppable-highlight {
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.8) !important;
+  /* border-color: rgba(0, 255, 0, 0.6) !important; */
+  animation: pulse-glow 1.5s infinite alternate;
+}
+
+@keyframes pulse-glow {
+  from {
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.8);
+  }
+  to {
+    box-shadow: 0 0 25px rgba(0, 255, 0, 0.8);
+  }
+}
+
+/* Enhanced hover effect */
+.ui-droppable-hover {
+  box-shadow: 0 0 25px rgba(0, 255, 0, 0.8) !important;
+  /* border-color: rgba(0, 255, 0, 0.6) !important; */
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+
+.reagent.ui-draggable-disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
 }

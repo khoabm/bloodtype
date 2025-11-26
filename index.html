@@ -1,165 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Multi-Patient Blood Type Test</title>
-    <link rel="stylesheet" href="style.css" />
 
-    <!-- jQuery and jQuery UI for drag & drop functionality -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Multi-Patient Blood Type Test</title>
+  <link rel="stylesheet" href="style.css" />
 
-    <!-- Add Touch Punch for mobile touch support -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js"></script>
-  </head>
+  <!-- jQuery and jQuery UI for drag & drop functionality -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
 
-  <body>
-    <!-- Header Section -->
-    <header>
-      <h1>Mô phỏng: Đi tìm nhóm máu 🔬</h1>
-      <p>Hãy xác định nhóm máu của những nhân vật sau.</p>
-    </header>
+  <!-- Add Touch Punch for mobile touch support -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js"></script>
+</head>
 
-    <!-- Patient Selection Board -->
-    <div id="patient-selection-board">
-      <h2>Lựa chọn nhân vật</h2>
-      <div id="patient-list"></div>
-      <p id="progress-message"></p>
+<body>
+  <!-- Header Section -->
+  <header>
+    <h1>Mô phỏng: Đi tìm nhóm máu 🔬</h1>
+    <p>Hãy xác định nhóm máu của những nhân vật sau.</p>
+  </header>
+
+  <!-- Patient Selection Board -->
+  <div id="patient-selection-board">
+    <h2>Lựa chọn nhân vật</h2>
+    <div id="patient-list"></div>
+    <p id="progress-message"></p>
+  </div>
+
+  <!-- Main Simulation Container (Hidden Initially) -->
+  <div id="simulation-container" style="display: none">
+    <div
+      style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px; flex-direction: column; flex-basis: 25%; order: -10">
+      <h3><span id="current-patient-name"></span></h3>
+      <img id="current-patient-avatar" src="" alt="" class="current-patient-avatar" style="display: none;">
     </div>
 
-    <!-- Main Simulation Container (Hidden Initially) -->
-    <div id="simulation-container" style="display: none">
-      <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px; flex-direction: column; flex-basis: 25%; order: -10">
-        <h3><span id="current-patient-name"></span></h3>
-        <img id="current-patient-avatar" src="" alt="" class="current-patient-avatar" style="display: none;">
-      </div>
-
-      <!-- Blood Tube Section -->
-      <div id="blood-tube-container">
-        <h2>Mẫu máu</h2>
-        <div id="blood-tube" class="draggable-tube">
-          <div class="tube">
-            <div class="tube-neck"></div>
-            <div class="tube-body">
-              <div class="blood-fill" style="height: 80%"></div>
-            </div>
-            <div class="tube-bottom"></div>
+    <!-- Blood Tube Section -->
+    <div id="blood-tube-container">
+      <h2>Mẫu máu</h2>
+      <div id="blood-tube" class="draggable-tube">
+        <div class="tube">
+          <div class="tube-neck"></div>
+          <div class="tube-body">
+            <div class="blood-fill" style="height: 80%"></div>
           </div>
-          <span class="label"><span class="patient-name"></span></span>
+          <div class="tube-bottom"></div>
         </div>
-        <p>Kéo mẫu máu vào vị trí </p>
-        <p class="mobile-hint" style="display: none; font-style: italic; color: #666; font-size: 0.9em;">
+        <span class="label"><span class="patient-name"></span></span>
+      </div>
+      <p>Kéo mẫu máu vào vị trí </p>
+      <!-- <p class="mobile-hint" style="display: none; font-style: italic; color: #666; font-size: 0.9em;">
           💡 Tip: Touch and drag to interact
-        </p>
-      </div>
-
-      <!-- <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 20px; width: 100%;"> -->
-        <!-- Reagents (Serums) Section -->
-        <div id="reagent-droppers">
-          <h2>Kháng thể</h2>
-          <div class="reagent" id="anti-a" data-serum="anti-a">
-            <div class="reagent-content">
-              <span class="label">Anti-A</span>
-              <img src="images/Anti_A.png" alt="Anti-A Serum" class="serum-image" />
-            </div>
-          </div>
-          <div class="reagent" id="anti-b" data-serum="anti-b">
-            <div class="reagent-content">
-              <span class="label">Anti-B</span>
-              <img src="images/Anti_B.png" alt="Anti-B Serum" class="serum-image" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Test Card with Wells -->
-        <div id="test-card" style="flex-direction: column;">
-          <h2 class="patient-name"></h2>
-          <div style="display: flex; flex-direction: row; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
-            <!-- Anti-A Well Group -->
-            <div class="well-group">
-              <p>Anti-A</p>
-              <div class="blood-well droppable" data-well="well-a">
-                <div class="well-fill"></div>
-                <div class="blood-drop"></div>
-              </div>
-              <div id="well-a-indicator" class="well-indicator"></div>
-            </div>
-
-            <!-- Anti-B Well Group -->
-            <div class="well-group">
-              <p>Anti-B</p>
-              <div class="blood-well droppable" data-well="well-b">
-                <div class="well-fill"></div>
-                <div class="blood-drop"></div>
-              </div>
-              <div id="well-b-indicator" class="well-indicator"></div>
-            </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
-            <button id="reset-button">Thử lại</button>
-            <button id="finish-test-button" style="display: none">
-              Kết luận nhóm máu của <span class="patient-name"></span>
-            </button>
-          </div>
-        </div>
-      </div>
-    <!-- </div> -->
-
-    <!-- Rest of your HTML remains the same -->
-    <!-- Question Board (Hidden Initially) -->
-    <div id="question-board" style="display: none">
-      <h2>What is the Blood Type of <span id="quiz-patient-name"></span>?</h2>
-      <p>Based on the agglutination pattern you observed:</p>
-      <div id="answer-choices"></div>
-      <button id="submit-answer-button">Submit Answer</button>
-      <p id="feedback-message"></p>
-      <button id="next-patient-button" style="display: none">
-        Continue to Selection
-      </button>
+        </p> -->
     </div>
 
-    <!-- Answer Sheet Dialog with Quiz (Hidden Initially) -->
-    <div id="answer-sheet-dialog" style="display: none">
+    <!-- <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 20px; width: 100%;"> -->
+    <!-- Reagents (Serums) Section -->
+    <div id="reagent-droppers">
+      <h2>Kháng thể</h2>
+      <div class="reagent" id="anti-a" data-serum="anti-a">
+        <div class="reagent-content">
+          <span class="label">Anti-A</span>
+          <img src="images/Anti_A.png" alt="Anti-A Serum" class="serum-image" />
+        </div>
+      </div>
+      <div class="reagent" id="anti-b" data-serum="anti-b">
+        <div class="reagent-content">
+          <span class="label">Anti-B</span>
+          <img src="images/Anti_B.png" alt="Anti-B Serum" class="serum-image" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Test Card with Wells -->
+    <div id="test-card" style="flex-direction: column;">
+      <h2 class="patient-name"></h2>
+      <div style="display: flex; flex-direction: row; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+        <!-- Anti-A Well Group -->
+        <div class="well-group">
+          <p>Anti-A</p>
+          <div class="blood-well droppable" data-well="well-a">
+            <div class="well-fill"></div>
+            <div class="blood-drop"></div>
+          </div>
+          <div id="well-a-indicator" class="well-indicator"></div>
+        </div>
+
+        <!-- Anti-B Well Group -->
+        <div class="well-group">
+          <p>Anti-B</p>
+          <div class="blood-well droppable" data-well="well-b">
+            <div class="well-fill"></div>
+            <div class="blood-drop"></div>
+          </div>
+          <div id="well-b-indicator" class="well-indicator"></div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+        <button id="reset-button">Thử lại</button>
+        <button id="finish-test-button" style="display: none">
+          Kết quả nhóm máu của <span class="patient-name"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- </div> -->
+
+  <!-- Answer Sheet Dialog with Quiz (Hidden Initially) -->
+  <div id="answer-sheet-dialog" style="display: none">
+    <div>
+      <!-- Results Section -->
       <div>
-        <!-- Results Section -->
-        <div>
-          <h2>Test Results for <span id="dialog-patient-name"></span></h2>
-          <p>Review the agglutination results:</p>
-          <div id="reaction-results">
-            <div class="result-item">
-              <span class="result-label">Anti-A Serum:</span>
-              <span id="result-anti-a" class="result-value"></span>
-            </div>
-            <div class="result-item">
-              <span class="result-label">Anti-B Serum:</span>
-              <span id="result-anti-b" class="result-value"></span>
-            </div>
+        <h2>Kết quả nhóm máu của <span id="dialog-patient-name"></span></h2>
+        <p>Phản ứng đã xảy ra:</p>
+        <div id="reaction-results">
+          <div class="result-item">
+            <span class="result-label">Kháng thể Anti-A:</span>
+            <span id="result-anti-a" class="result-value"></span>
           </div>
-        </div>
-
-        <!-- Quiz Section -->
-        <div>
-          <h2>Blood Type Quiz</h2>
-          <p>Based on the results, what is the blood type?</p>
-          <div id="answer-choices">
-            <!-- Quiz choices will be generated here dynamically -->
+          <div class="result-item">
+            <span class="result-label">Kháng thể Anti-B:</span>
+            <span id="result-anti-b" class="result-value"></span>
           </div>
-          <button id="submit-answer-button">Submit Answer</button>
-          <p id="feedback-message"></p>
-          <button id="next-patient-button" style="display: none">
-            Continue to Selection
-          </button>
         </div>
       </div>
-    </div>
 
-    <script src="script.js"></script>
-  </body>
+      <!-- Quiz Section -->
+      <div>
+        <h2>Lựa chọn nhóm máu</h2>
+        <p>Dựa trên kết quả, người này thuộc nhóm máu nào?</p>
+        <div id="answer-choices">
+          <!-- Quiz choices will be generated here dynamically -->
+        </div>
+        <button id="submit-answer-button">Kiểm tra</button>
+        <p id="feedback-message"></p>
+        <button id="next-patient-button" style="display: none">
+          Tiếp tục
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 
 </html>
